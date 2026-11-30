@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notes &amp; Connect — Conefessions</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="subpage-header">
+      <a href="index.html" class="header-brand-row">
+        <img class="header-logo-img" src="download.jpg" alt="Conefessions logo" />
+        <div class="header-title-group">
+          <span class="brand-script">Conefessions</span>
+          <div class="brand-sub">Notes &amp; Connect</div>
+        </div>
+      </a>
+    </header>
+
+    <main>
+      <section>
+        <div class="connect-layout">
+          <div class="connect-box">
+            <div style="text-align: center; margin-bottom: 12px;">
+              <span class="brand-script" style="font-size: 1.8rem;">Conefessions</span>
+              <p style="font-size: 0.84rem; color: var(--bg-butter);">
+                Sweeten Every Confession • School Community Business
+              </p>
+            </div>
+
+            <div class="contact-pill">
+              <span class="contact-label">Phone Number</span>
+              <span>906 420 3081</span>
+            </div>
+
+            <div class="contact-pill">
+              <span class="contact-label">Website</span>
+              <span>www.conefessions.edu.ph</span>
+            </div>
+
+            <div class="contact-pill">
+              <span class="contact-label">Email Add</span>
+              <span>official.conefessions@gmail.com</span>
+            </div>
+
+            <div class="info-box" style="margin-top: 12px; background-color: var(--bg-cream);">
+              <h3>Order &amp; Payment Rules</h3>
+              <p style="margin-bottom: 6px;">
+                <strong>Full Name Required:</strong> Please write both your first and last name on the name box so there will be no confusions in the payment.
+              </p>
+              <p style="margin-bottom: 6px;">
+                <strong>Anonymous Delivery Option:</strong> You can request in the additional notes to make the delivery anonymous (e.g., <em>"make this anonymous"</em>).
+              </p>
+              <p style="margin-bottom: 6px;">
+                <strong>Order for Yourself:</strong> You can choose to order for yourself and skip classroom delivery if you don't need a delivery.
+              </p>
+              <p style="margin-bottom: 6px;">
+                <strong>On-Campus Only:</strong> For delivered orders, we only accept orders that can be delivered inside the LIDE Learning Center Inc New campus.
+              </p>
+              <p>
+                <strong>Cash Before Delivery:</strong> Customers must pay onsite in cash before we deliver or hand over the order.
+              </p>
+            </div>
+          </div>
+
+          <div class="msg-panel">
+            <div class="msg-heading">Order &amp; Personalized Note</div>
+            <form class="msg-form" id="contactForm" action="https://formspree.io/f/xzerlggl" method="POST">
+              <input
+                type="text"
+                id="senderName"
+                name="sender_name"
+                placeholder="Your First and Last Name (for payment clarity)"
+                pattern="^\s*\S+\s+\S+.*$"
+                title="Please enter both your first and last name."
+                required
+              />
+              <input type="email" id="senderEmail" name="sender_email" placeholder="Your Email Address" required />
+
+              <select id="orderType" name="order_type" aria-label="Select Order Type">
+                <option value="Inside-Campus Delivery">Inside-Campus Delivery (For Someone / Classroom)</option>
+                <option value="Order for Myself (No Delivery)">Order for Myself (Disregard Delivery)</option>
+              </select>
+
+              <input type="text" id="recipientInfo" name="recipient_classroom" placeholder="Recipient &amp; Inside-Campus Classroom / Section" required />
+
+              <select id="flavorOption" name="flavor" aria-label="Select Ice Cream Flavor">
+                <option value="Psalmnilla (Vanilla)">Psalmnilla (Vanilla)</option>
+                <option value="Nestlate (Chocolate)">Nestlate (Chocolate)</option>
+                <option value="Azebberry (Strawberry)">Azebberry (Strawberry)</option>
+                <option value="Liambe (Ube)">Liambe (Ube)</option>
+                <option value="Rocky Fernz (Rocky Road)">Rocky Fernz (Rocky Road)</option>
+                <option value="Keijan and Cream (Cookies &amp; Cream)">Keijan and Cream (Cookies &amp; Cream)</option>
+              </select>
+
+              <select id="orderOption" name="size_and_note" aria-label="Select Size and Note Option">
+                <option value="Regular Ice Cream (₱20)">Regular Ice Cream — ₱20</option>
+                <option value="Large Ice Cream (₱30)">Large Ice Cream — ₱30</option>
+                <option value="Regular + Personalized Note (₱25)">Regular + Personalized Note — ₱25</option>
+                <option value="Large + Personalized Note (₱35)">Large + Personalized Note — ₱35</option>
+              </select>
+
+              <textarea id="senderMsg" name="message" placeholder="Write your confession, note, or message here..." required></textarea>
+
+              <input type="text" id="additionalNotes" name="additional_notes" placeholder="Additional notes (e.g., 'make this anonymous' or special instructions)" />
+
+              <label style="font-size: 0.8rem; color: var(--choco-dark); display: flex; align-items: flex-start; gap: 8px;">
+                <input type="checkbox" id="policyConfirm" name="campus_cash_policy" required style="width: auto; margin-top: 3px;" />
+                <span>I used my first and last name, understand campus/self-order rules, and confirm onsite cash payment before delivery/handover.</span>
+              </label>
+
+              <button type="submit" class="submit-btn">Send Order &amp; Note</button>
+              <div class="form-status" id="formStatus"></div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>Terms &amp; Support &nbsp;•&nbsp; Privacy Policy &nbsp;•&nbsp; Conefessions (Since 2026)</footer>
+
+    <nav class="bottom-nav" aria-label="Primary Navigation">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="about.html">Plan</a>
+      <a href="connect.html" class="active">Connect</a>
+      <a href="location.html">Delivery</a>
+    </nav>
+  </div>
+
+  <script>
+    const form = document.getElementById("contactForm");
+    const statusEl = document.getElementById("formStatus");
+    const nameEl = document.getElementById("senderName");
+    const emailEl = document.getElementById("senderEmail");
+    const orderTypeEl = document.getElementById("orderType");
+    const recipientEl = document.getElementById("recipientInfo");
+    const FORMSPREE_ENDPOINT = "https://formspree.io/f/xzerlggl";
+
+    function syncRecipientField() {
+      const isSelfOrder = orderTypeEl.value === "Order for Myself (No Delivery)";
+      if (isSelfOrder) {
+        recipientEl.required = false;
+        recipientEl.value = "";
+        recipientEl.placeholder = "No delivery needed (Ordering for myself)";
+        recipientEl.disabled = true;
+      } else {
+        recipientEl.disabled = false;
+        recipientEl.required = true;
+        recipientEl.placeholder = "Recipient & Inside-Campus Classroom / Section";
+      }
+    }
+
+    function hasFirstAndLastName(fullName) {
+      const parts = fullName.trim().split(/\s+/).filter(Boolean);
+      return parts.length >= 2;
+    }
+
+    nameEl.addEventListener("input", () => {
+      if (!nameEl.value.trim() || hasFirstAndLastName(nameEl.value)) {
+        nameEl.setCustomValidity("");
+      } else {
+        nameEl.setCustomValidity("Please enter both your first and last name.");
+      }
+    });
+
+    orderTypeEl.addEventListener("change", syncRecipientField);
+    syncRecipientField();
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = nameEl.value.trim();
+      const email = emailEl.value.trim();
+
+      if (!hasFirstAndLastName(name)) {
+        nameEl.setCustomValidity("Please enter both your first and last name.");
+        nameEl.reportValidity();
+        statusEl.textContent = "Please enter both your first and last name before submitting.";
+        return;
+      }
+      nameEl.setCustomValidity("");
+
+      if (!email || !emailEl.checkValidity()) {
+        emailEl.reportValidity();
+        statusEl.textContent = "Please enter a valid email address before submitting.";
+        return;
+      }
+
+      const orderType = orderTypeEl.value;
+      const isSelfOrder = orderType === "Order for Myself (No Delivery)";
+      const recipient = isSelfOrder
+        ? "Self Order (No Delivery)"
+        : recipientEl.value.trim();
+      const flavor = document.getElementById("flavorOption").value;
+      const option = document.getElementById("orderOption").value;
+      const message = document.getElementById("senderMsg").value.trim();
+      const notes = document.getElementById("additionalNotes").value.trim() || "None";
+
+      statusEl.textContent = "Sending your order...";
+
+      try {
+        const response = await fetch(FORMSPREE_ENDPOINT, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify({
+            sender_name: name,
+            sender_email: email,
+            order_type: orderType,
+            recipient_classroom: recipient,
+            flavor: flavor,
+            size_and_note: option,
+            additional_notes: notes,
+            payment_and_delivery_rule: "First and last name required for payment; optional anonymous delivery or self-order; inside-campus only for deliveries; onsite cash payment required before delivery",
+            message: message
+          })
+        });
+
+        if (response.ok) {
+          statusEl.textContent = `Thanks, ${name}! Your ${flavor} (${option}) [${orderType}] was sent. Additional notes: ${notes}. Please complete onsite cash payment.`;
+          form.reset();
+          syncRecipientField();
+        } else {
+          statusEl.textContent = "Oops! Something went wrong sending your order. Please try again.";
+        }
+      } catch (err) {
+        statusEl.textContent = "Network error while sending. Please check your internet connection.";
+      }
+    });
+  </script>
+</body>
+</html>
